@@ -1,0 +1,479 @@
+/* ==================================================
+   Student Portfolio - Main Stylesheet
+   حسين عبدالله
+   ================================================== */
+
+/* 1. Colors and general settings */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --soft: #f5f7fc;
+    --text: #182033;
+    --muted: #68738a;
+    --primary: #5265df;
+    --secondary: #8069c9;
+    --accent: #d5ad58;
+    --border: #e6e9f2;
+    --shadow: 0 12px 35px rgba(28, 39, 80, 0.07);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 85px;
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.8;
+    transition: background 0.25s, color 0.25s;
+}
+
+/* 2. Navigation bar */
+.navbar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 3px 18px rgba(0, 0, 0, 0.03);
+}
+
+.navbar-brand {
+    font-size: 1.55rem;
+    color: var(--text);
+}
+
+.navbar-brand span {
+    color: var(--primary);
+}
+
+.nav-link {
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.nav-link:hover {
+    color: var(--primary);
+}
+
+.theme-btn {
+    font-size: 0.9rem;
+}
+
+/* 3. Hero section */
+.hero-section {
+    position: relative;
+    overflow: hidden;
+    padding: 100px 0 90px;
+    background:
+        radial-gradient(circle at 10% 15%, rgba(82, 101, 223, 0.09), transparent 32%),
+        radial-gradient(circle at 90% 85%, rgba(128, 105, 201, 0.06), transparent 25%),
+        var(--bg);
+}
+
+/* Subtle geometric details */
+.hero-section::before,
+.hero-section::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    border: 1px solid rgba(82, 101, 223, 0.10);
+    border-radius: 24px;
+    transform: rotate(-25deg);
+}
+
+.hero-section::before {
+    width: 210px;
+    height: 110px;
+    left: -105px;
+    top: 55px;
+}
+
+.hero-section::after {
+    width: 250px;
+    height: 130px;
+    right: -145px;
+    bottom: 25px;
+    border-color: rgba(213, 173, 88, 0.16);
+}
+
+.hero-section .container {
+    position: relative;
+    z-index: 1;
+}
+
+.eyebrow {
+    color: var(--primary);
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.hero-section h1 {
+    font-size: clamp(2.7rem, 6vw, 4.7rem);
+    font-weight: 800;
+    letter-spacing: -2px;
+}
+
+.hero-subtitle {
+    font-size: clamp(1.2rem, 3vw, 1.8rem);
+    font-weight: 700;
+    margin: 12px 0;
+}
+
+.hero-subtitle span {
+    color: var(--primary);
+}
+
+.hero-text {
+    color: var(--muted);
+    max-width: 620px;
+    margin: 20px 0 28px;
+}
+
+/* 4. Buttons */
+.btn-primary {
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+.btn-primary:hover {
+    background: #4053cf;
+    border-color: #4053cf;
+}
+
+.btn-outline-primary {
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+.btn-outline-primary:hover {
+    color: #ffffff;
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+/* 5. Profile card */
+.profile-card {
+    padding: 42px 25px;
+    text-align: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 28px;
+    box-shadow: var(--shadow);
+}
+
+.profile-mark {
+    width: 130px;
+    height: 130px;
+    margin: 0 auto 22px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border-radius: 25px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: #ffffff;
+    font-size: 2.7rem;
+    font-weight: 800;
+    box-shadow: 0 15px 30px rgba(82, 101, 223, 0.18);
+}
+
+.profile-mark img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+.profile-card h3 {
+    font-weight: 800;
+}
+
+.profile-card p {
+    color: var(--muted);
+}
+
+.profile-tags {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.profile-tags span {
+    padding: 5px 12px;
+    color: var(--primary);
+    background: var(--soft);
+    border-radius: 30px;
+    font-size: 0.78rem;
+}
+
+/* 6. General sections */
+.section-pad {
+    padding: 82px 0;
+}
+
+.soft-section {
+    background: var(--soft);
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 38px;
+}
+
+.section-heading h2 {
+    font-size: 2.2rem;
+    font-weight: 800;
+}
+
+.section-heading > p:last-child {
+    color: var(--muted);
+}
+
+.content-panel,
+.contact-panel {
+    max-width: 900px;
+    margin: auto;
+    padding: 30px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+}
+
+.content-panel > p {
+    color: var(--muted);
+    font-size: 1.05rem;
+}
+
+.info-tile {
+    height: 100%;
+    padding: 17px;
+    background: var(--soft);
+    border-radius: 14px;
+}
+
+.info-tile small {
+    display: block;
+    color: var(--muted);
+    margin-bottom: 5px;
+}
+
+.info-tile strong {
+    font-size: 0.95rem;
+}
+
+/* 7. Skills */
+.skill-card {
+    height: 100%;
+    padding: 25px 15px;
+    text-align: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.skill-card:hover,
+.project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+}
+
+.skill-icon {
+    width: 54px;
+    height: 54px;
+    margin: 0 auto 12px;
+    display: grid;
+    place-items: center;
+    color: var(--primary);
+    background: rgba(82, 101, 223, 0.10);
+    border-radius: 16px;
+    font-size: 1.2rem;
+    font-weight: 800;
+}
+
+.skill-card h3 {
+    font-size: 1.1rem;
+    font-weight: 800;
+}
+
+.skill-card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.88rem;
+}
+
+/* 8. Projects and filtering */
+.filter-group {
+    justify-content: center;
+}
+
+.filter-btn {
+    padding: 8px 18px;
+    color: var(--muted);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 30px;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+    color: #ffffff;
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+.project-card {
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.project-art {
+    height: 155px;
+    display: grid;
+    place-items: center;
+    color: #ffffff;
+    font-size: 1.7rem;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.art-blue {
+    background: linear-gradient(135deg, #3d65bd, #66a9d9);
+}
+
+.art-purple {
+    background: linear-gradient(135deg, #7051b9, #a77acb);
+}
+
+.art-green {
+    background: linear-gradient(135deg, #238c78, #79c8a4);
+}
+
+.project-body {
+    padding: 22px;
+}
+
+.project-category {
+    color: var(--primary);
+    font-size: 0.78rem;
+    font-weight: 800;
+}
+
+.project-body h3 {
+    margin: 8px 0;
+    font-size: 1.15rem;
+    font-weight: 800;
+}
+
+.project-body p {
+    min-height: 55px;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+/* 9. Contact form */
+.contact-panel {
+    max-width: 720px;
+}
+
+.form-label {
+    font-weight: 700;
+}
+
+.form-control {
+    padding: 12px 14px;
+    color: var(--text);
+    background: var(--bg);
+    border-color: var(--border);
+}
+
+.form-control:focus {
+    color: var(--text);
+    background: var(--bg);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 0.2rem rgba(82, 101, 223, 0.13);
+}
+
+.form-note {
+    margin: 12px 0 0;
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+
+/* 10. Footer and project modal */
+.footer {
+    padding: 22px 0;
+    color: var(--muted);
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    font-size: 0.85rem;
+}
+
+.modal-content {
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+}
+
+.modal-header,
+.modal-footer {
+    border-color: var(--border);
+}
+
+/* 11. Dark mode */
+body.dark-mode {
+    --bg: #111827;
+    --surface: #192235;
+    --soft: #151e2f;
+    --text: #edf1fb;
+    --muted: #a6b0c5;
+    --primary: #8b98ff;
+    --secondary: #9a80df;
+    --accent: #d5b66d;
+    --border: #2d394f;
+    --shadow: 0 12px 35px rgba(0, 0, 0, 0.20);
+}
+
+body.dark-mode .navbar-toggler,
+body.dark-mode .btn-close {
+    filter: invert(1);
+}
+
+body.dark-mode .form-control::placeholder {
+    color: #8792a9;
+}
+
+/* 12. Responsive design */
+@media (max-width: 767px) {
+    .hero-section {
+        padding: 70px 0;
+    }
+
+    .section-pad {
+        padding: 62px 0;
+    }
+
+    .content-panel,
+    .contact-panel {
+        padding: 22px 17px;
+    }
+
+    .profile-card {
+        max-width: 420px;
+        margin: auto;
+    }
+
+    .hero-section h1 {
+        letter-spacing: -1px;
+    }
+}
